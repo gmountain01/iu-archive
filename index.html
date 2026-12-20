@@ -891,6 +891,9 @@ section{padding:var(--sp-sec) 0 var(--sp-sec)!important}
 .lore li{grid-template-columns:130px 1fr}
 .lore li.tm>span::before{content:"⏰ ";}
 @media(max-width:600px){.lore li{grid-template-columns:1fr}.lore li>span br{display:none}}
+
+.hint.pp b{font-size:16px}
+.hint.pp p a{color:var(--acc);font-size:13px;text-decoration:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1124,6 +1127,11 @@ section{padding:var(--sp-sec) 0 var(--sp-sec)!important}
    <article style="--c:#8a7bb8"><small>아이유가 팬에게</small><h3>수능 응원</h3><p>2026년 11월에도 아이유가 2027학년도 수험생에게 응원 메시지를 보냈고, 팬들은 그동안의 수능 응원 영상을 모아 다시 봐요.</p></article>
    <article style="--c:#3a2462"><small>팬클럽</small><h3>유애나 키트</h3><p>기수마다 팬 키트가 나오고, 9기 키트는 2026년 12월 초부터 순차 배송됐어요. 키트 사진으로 만든 배경화면도 공유돼요.</p></article>
   </div>
+ </section>
+ <section id="people">
+  <div class="era-h"><h2>사람을 아끼는 아이유</h2><span>동료·후배·스태프와의 이야기</span></div>
+  <p class="era-sum">한 번 맺은 인연을 오래 챙기는 걸로도 유명해요. 기사로 확인된 이야기만 모았어요.</p>
+  <div class="hints"><div class="hint pp"><small>2015 → 2024</small><b>박명수 · 무한도전 '레옹' 파트너</b><p>2015년 무한도전 영동고속도로 가요제에서 자작곡 '레옹'을 함께 불렀어요. 2024년 박명수 유튜브 '할명수'에 나가 '레옹'을 다시 불렀고, 여전히 박자를 놓치는 랩을 옆에서 직접 잡아 줬어요. <a href="https://www.topstarnews.net/news/articleView.html?idxno=15459984">기사 ↗</a></p></div><div class="hint pp"><small>2015 → 2017</small><b>오혁 · 가요제에서 알아본 목소리</b><p>2015년 무한도전 가요제에서 복면 쓴 오혁의 목소리를 '제일 즐겨 듣는 목소리'라며 알아봤어요. 2년 뒤 '사랑이 잘'을 쓰다가 바로 오혁이 떠올라 듀엣으로 냈어요. <a href="https://www.busan.com/view/busan/view.php?code=20170421000179">기사 ↗</a></p></div><div class="hint pp"><small>2025</small><b>박보검 · '폭싹' 부부의 의리</b><p>'폭싹 속았수다'에서 부부로 만난 뒤 '가요무대'에서 함께 노래했어요. 8월에는 '박보검의 칸타빌레' 마지막 회와 같은 날 팬미팅에 깜짝 등장했어요. <a href="https://www.topstarnews.net/news/articleView.html?idxno=15756028">기사 ↗</a></p></div><div class="hint pp"><small>2025 → 2026</small><b>허남준 · 뮤직비디오로 다시 만난 배우</b><p>'Never Ending Story' 뮤직비디오에서 연인으로 호흡을 맞춘 동갑내기 배우예요. 6집 'B-movie' 뮤직비디오에서 다시 만났어요. <a href="https://www.slist.kr/news/articleView.html?idxno=790105">기사 ↗</a></p></div><div class="hint pp"><small>2019</small><b>후배 뮤지션 · 작업실 '벙커'를 무상으로</b><p>과천에 마련한 건물의 작업실을 아끼는 후배 뮤지션들이 쓰도록 무상으로 내줬어요. '밤편지' 작곡가 제휘와 최예근, 민서가 이곳에서 음악 영상을 찍었어요. <a href="https://www.hankookilbo.com/news/article/201901091024051896">기사 ↗</a></p></div><div class="hint pp"><small>2024–2025</small><b>공연팀·스태프 · 함께 일하는 사람 먼저</b><p>2024년 투어 때 스타일링팀과 공연팀 동료들의 비즈니스석 항공권을 사 줬어요. 예능에 나가면 제작진 수에 맞춰 간식을 챙기고, 게임 상금은 회식비로 보탰어요. <a href="https://www.xportsnews.com/article/1972020">기사 ↗</a></p></div><div class="hint pp"><small>2025.12</small><b>'21세기 대군부인' 팀 · 촬영장 크리스마스 선물</b><p>배우와 스태프 모두에게 블루투스 스피커를 돌렸어요. 스티커에는 '우리팀 좀만 더 힘내세요'라는 인사를 적었어요. <a href="https://www.mt.co.kr/entertainment/2025/12/25/2025122507101211863">기사 ↗</a></p></div></div>
  </section>
  <section id="memories">
   <div class="era-h"><h2>추억과 기부</h2><span>팬들이 아끼는 이야기</span></div>
@@ -1653,8 +1661,8 @@ document.querySelectorAll('.era-sum,.sub,.vhx>p,.intro,.lead2').forEach(p=>{if(p
   d.querySelector('.np-today').addEventListener('click',()=>{try{localStorage.setItem('iu-news-hide',today)}catch(e){}close()});
   for(const q of ['.np-x','.np-close','.np-go'])d.querySelector(q).addEventListener('click',close);
   document.body.append(d);setTimeout(()=>d.classList.add('on'),1200)}}
-const V={home:['now','glance','start',...E.map(x=>x.id),'actor','awards','next'],music:['clips','disc','albums','story'],stage:['tour','ticket','concerts','cheer'],shop:['goods','md'],fan:['days','fanact','memories','yt'],play:['lounge','quiz','cover','taste','me','playlist','practice','prep'],about:['project','process','tech','guide']};
-const L={clips:'6집 떡밥',awards:'수상',now:'지금',days:'기념일',fanact:'팬 활동',actor:'배우',glance:'한눈에',start:'입덕 가이드',next:'2027 다음 장',disc:'정규 앨범',albums:'앨범 이야기',story:'작사 비하인드',tour:'2027 투어',ticket:'티켓팅',concerts:'역대 콘서트',cheer:'응원법',goods:'구성품·굿즈',md:'공식 MD',memories:'추억·기부',yt:'유튜브',lounge:'전체',quiz:'퀴즈',cover:'커버 맞히기',taste:'취향 테스트',me:'나와 아이유',playlist:'플레이리스트',practice:'응원법 연습',prep:'콘서트 준비',project:'개요',process:'만든 과정',tech:'디자인·기술',guide:'이용 가이드라인'};
+const V={home:['now','glance','start',...E.map(x=>x.id),'actor','awards','next'],music:['clips','disc','albums','story'],stage:['tour','ticket','concerts','cheer'],shop:['goods','md'],fan:['days','fanact','people','memories','yt'],play:['lounge','quiz','cover','taste','me','playlist','practice','prep'],about:['project','process','tech','guide']};
+const L={people:'사람 챙김',clips:'6집 떡밥',awards:'수상',now:'지금',days:'기념일',fanact:'팬 활동',actor:'배우',glance:'한눈에',start:'입덕 가이드',next:'2027 다음 장',disc:'정규 앨범',albums:'앨범 이야기',story:'작사 비하인드',tour:'2027 투어',ticket:'티켓팅',concerts:'역대 콘서트',cheer:'응원법',goods:'구성품·굿즈',md:'공식 MD',memories:'추억·기부',yt:'유튜브',lounge:'전체',quiz:'퀴즈',cover:'커버 맞히기',taste:'취향 테스트',me:'나와 아이유',playlist:'플레이리스트',practice:'응원법 연습',prep:'콘서트 준비',project:'개요',process:'만든 과정',tech:'디자인·기술',guide:'이용 가이드라인'};
 for(const x of E)L[x.id]=x.n;
 const chips=document.getElementById('chips'),chipbar=document.getElementById('chipbar');
 let cur='',io,lock=0;
