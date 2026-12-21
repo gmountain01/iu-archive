@@ -898,6 +898,16 @@ section{padding:var(--sp-sec) 0 var(--sp-sec)!important}
 .hint.role b{font-size:22px;margin:10px 0 2px}
 .hint.role em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-bottom:10px}
 @media(max-width:600px){.hint.role b{font-size:18px}.hint.role em{margin-bottom:0}.hint.role.open em{margin-bottom:6px}}
+
+.ucs{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--sp-grid)}
+.uc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.uc-e{font-size:44px;line-height:1;width:76px;height:76px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.uc small{font-size:12px;font-weight:700;color:var(--acc)}
+.uc b{display:block;font-size:16px;font-weight:700;margin:6px 0 8px;letter-spacing:-.015em;word-break:keep-all}
+.uc p{margin:0;font-size:13px;line-height:1.6;color:var(--soft);text-align:left}
+.lore-s a{color:var(--acc);text-decoration:none}
+@media(max-width:1000px){.ucs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.ucs{grid-template-columns:1fr 1fr;gap:10px}.uc{padding:14px}.uc-e{width:56px;height:56px;font-size:32px;margin-bottom:10px}.uc b{font-size:14px}.uc p{font-size:12px}}
 </style>
 </head>
 <body>
@@ -1136,6 +1146,12 @@ section{padding:var(--sp-sec) 0 var(--sp-sec)!important}
    <article style="--c:#8a7bb8"><small>아이유가 팬에게</small><h3>수능 응원</h3><p>2026년 11월에도 아이유가 2027학년도 수험생에게 응원 메시지를 보냈고, 팬들은 그동안의 수능 응원 영상을 모아 다시 봐요.</p></article>
    <article style="--c:#3a2462"><small>팬클럽</small><h3>유애나 키트</h3><p>기수마다 팬 키트가 나오고, 9기 키트는 2026년 12월 초부터 순차 배송됐어요. 키트 사진으로 만든 배경화면도 공유돼요.</p></article>
   </div>
+ </section>
+ <section id="uchar">
+  <div class="era-h"><h2>유애나 캐릭터</h2><span>기수마다 바뀌는 팬클럽 마스코트</span></div>
+  <p class="era-sum">유애나는 기수마다 애칭과 캐릭터가 새로 생겨요. 7기부터는 이름 속에 기수 숫자를 숨기는 게 전통이 됐어요.</p>
+  <div class="ucs"><div class="uc"><div class="uc-e" aria-hidden="true">🦁</div><small>4기 · 2020</small><b>사자</b><p>4기 애칭이에요. 코로나로 콘서트가 없던 해에도 5만 301명이 모였어요.</p></div><div class="uc"><div class="uc-e" aria-hidden="true">🦡</div><small>5기 · 2022</small><b>오소리</b><p>5기 키트와 굿즈를 장식한 캐릭터예요.</p></div><div class="uc"><div class="uc-e" aria-hidden="true">🌵</div><small>6기 · 2023</small><b>다육이</b><p>팬 투표 약 14만 표 중 61%를 얻었어요. 아이유가 밀던 후보 '육지 불가사리'를 이겼어요.</p></div><div class="uc"><div class="uc-e" aria-hidden="true">🐰</div><small>7기 · 2024</small><b>럭77I (럭끼)</b><p>토끼 캐릭터예요. 생일 라이브 '5.16MHz'에서 아이유가 직접 발표했고, 이름에 숫자 7을 숨겼어요.</p></div><div class="uc"><div class="uc-e" aria-hidden="true">🐱</div><small>8기 · 2025</small><b>에일이언 (8LIEN)</b><p>고양이 '에일이'와 '이언이'를 합친 이름이에요. 이번엔 8이 숨어 있어요.</p></div><div class="uc"><div class="uc-e" aria-hidden="true">✨</div><small>9기 · 2026</small><b>꾸뭉 (99umoong)</b><p>유애나로 유명한 웹툰 작가 부부 진돌과 히디가 그렸어요. 영어 이름 앞의 99가 9기를 뜻해요.</p></div></div>
+  <p class="lore-s" style="margin-top:20px">출처: <a href="https://namu.wiki/w/%EC%9C%A0%EC%95%A0%EB%82%98">나무위키 유애나</a>, <a href="https://x.com/_IUofficial/status/2098336998767403064">아이유 공식 X (9기 캐릭터 제작 비하인드)</a></p>
  </section>
  <section id="people">
   <div class="era-h"><h2>사람을 아끼는 아이유</h2><span>동료·후배·스태프와의 이야기</span></div>
@@ -1671,8 +1687,8 @@ document.querySelectorAll('.era-sum,.sub,.vhx>p,.intro,.lead2').forEach(p=>{if(p
   d.querySelector('.np-today').addEventListener('click',()=>{try{localStorage.setItem('iu-news-hide',today)}catch(e){}close()});
   for(const q of ['.np-x','.np-close','.np-go'])d.querySelector(q).addEventListener('click',close);
   document.body.append(d);setTimeout(()=>d.classList.add('on'),1200)}}
-const V={home:['now','glance','start',...E.map(x=>x.id),'actor','roles','awards','next'],music:['clips','disc','albums','story'],stage:['tour','ticket','concerts','cheer'],shop:['goods','md'],fan:['days','fanact','people','memories','yt'],play:['lounge','quiz','cover','taste','me','playlist','practice','prep'],about:['project','process','tech','guide']};
-const L={roles:'캐릭터',people:'사람 챙김',clips:'6집 떡밥',awards:'수상',now:'지금',days:'기념일',fanact:'팬 활동',actor:'배우',glance:'한눈에',start:'입덕 가이드',next:'2027 다음 장',disc:'정규 앨범',albums:'앨범 이야기',story:'작사 비하인드',tour:'2027 투어',ticket:'티켓팅',concerts:'역대 콘서트',cheer:'응원법',goods:'구성품·굿즈',md:'공식 MD',memories:'추억·기부',yt:'유튜브',lounge:'전체',quiz:'퀴즈',cover:'커버 맞히기',taste:'취향 테스트',me:'나와 아이유',playlist:'플레이리스트',practice:'응원법 연습',prep:'콘서트 준비',project:'개요',process:'만든 과정',tech:'디자인·기술',guide:'이용 가이드라인'};
+const V={home:['now','glance','start',...E.map(x=>x.id),'actor','roles','awards','next'],music:['clips','disc','albums','story'],stage:['tour','ticket','concerts','cheer'],shop:['goods','md'],fan:['days','fanact','uchar','people','memories','yt'],play:['lounge','quiz','cover','taste','me','playlist','practice','prep'],about:['project','process','tech','guide']};
+const L={uchar:'유애나 캐릭터',roles:'캐릭터',people:'사람 챙김',clips:'6집 떡밥',awards:'수상',now:'지금',days:'기념일',fanact:'팬 활동',actor:'배우',glance:'한눈에',start:'입덕 가이드',next:'2027 다음 장',disc:'정규 앨범',albums:'앨범 이야기',story:'작사 비하인드',tour:'2027 투어',ticket:'티켓팅',concerts:'역대 콘서트',cheer:'응원법',goods:'구성품·굿즈',md:'공식 MD',memories:'추억·기부',yt:'유튜브',lounge:'전체',quiz:'퀴즈',cover:'커버 맞히기',taste:'취향 테스트',me:'나와 아이유',playlist:'플레이리스트',practice:'응원법 연습',prep:'콘서트 준비',project:'개요',process:'만든 과정',tech:'디자인·기술',guide:'이용 가이드라인'};
 for(const x of E)L[x.id]=x.n;
 const chips=document.getElementById('chips'),chipbar=document.getElementById('chipbar');
 let cur='',io,lock=0;
