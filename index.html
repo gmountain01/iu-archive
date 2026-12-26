@@ -1706,13 +1706,15 @@ document.querySelectorAll('.era-sum,.sub,.vhx>p,.intro,.lead2').forEach(p=>{if(p
 const V={home:['now','glance','start',...E.map(x=>x.id),'actor','roles','awards','next'],music:['release','clips','disc','albums','story'],stage:['tour','ticket','concerts','cheer'],shop:['goods','md'],fan:['days','fanact','uchar','people','memories','yt'],play:['lounge','quiz','cover','taste','me','playlist','practice','prep'],about:['project','process','tech','guide']};
 const L={release:'6집 발매',uchar:'유애나 캐릭터',roles:'캐릭터',people:'사람 챙김',clips:'6집 떡밥',awards:'수상',now:'지금',days:'기념일',fanact:'팬 활동',actor:'배우',glance:'한눈에',start:'입덕 가이드',next:'2027 다음 장',disc:'정규 앨범',albums:'앨범 이야기',story:'작사 비하인드',tour:'2027 투어',ticket:'티켓팅',concerts:'역대 콘서트',cheer:'응원법',goods:'구성품·굿즈',md:'공식 MD',memories:'추억·기부',yt:'유튜브',lounge:'전체',quiz:'퀴즈',cover:'커버 맞히기',taste:'취향 테스트',me:'나와 아이유',playlist:'플레이리스트',practice:'응원법 연습',prep:'콘서트 준비',project:'개요',process:'만든 과정',tech:'디자인·기술',guide:'이용 가이드라인'};
 for(const x of E)L[x.id]=x.n;
+const CH={home:[['now','지금'],['glance','한눈에'],['start','입덕 가이드'],[E.map(x=>x.id),'시대별 연표'],[['actor','roles'],'배우·캐릭터'],['awards','수상'],['next','2027']],play:[['lounge','전체'],[['quiz','cover'],'퀴즈·게임'],[['taste','me'],'취향 테스트'],[['playlist','practice','prep'],'콘서트 연습']]};
+const GRP={};for(const k in CH)for(const [m] of CH[k])[].concat(m).forEach(id=>GRP[id]=[].concat(m)[0]);
 const chips=document.getElementById('chips'),chipbar=document.getElementById('chipbar');
 let cur='',io,lock=0;
-const mark=id=>{for(const a of chips.children){const on=a.dataset.s===id;a.setAttribute('aria-current',on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}};
+const mark=id=>{id=GRP[id]||id;for(const a of chips.children){const on=a.dataset.s===id;a.setAttribute('aria-current',on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}};
 const show=v=>{if(v===cur)return;cur=v;
  for(const d of document.querySelectorAll('.view'))d.hidden=d.dataset.v!==v;
  for(const a of document.querySelectorAll('#tabs a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- chips.innerHTML=V[v].map(s=>`<a href="#${s}" data-s="${s}">${L[s]}</a>`).join('');chipbar.hidden=V[v].length<2;
+ chips.innerHTML=(CH[v]?CH[v].map(([m,t])=>[[].concat(m)[0],t]):V[v].map(s=>[s,L[s]])).map(([s,t])=>`<a href="#${s}" data-s="${s}">${t}</a>`).join('');chipbar.hidden=V[v].length<2;
  io&&io.disconnect();io=new IntersectionObserver(es=>{if(Date.now()<lock)return;for(const e of es)if(e.isIntersecting)mark(e.target.id)},{rootMargin:'-130px 0px -65% 0px'});
  for(const s of V[v]){const el=document.getElementById(s);el&&io.observe(el)}};
 const go=h=>{let v=V[h]?h:Object.keys(V).find(k=>V[k].includes(h));if(!v){v='home';h='home'}
