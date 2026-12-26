@@ -910,11 +910,31 @@ section{padding:var(--sp-sec) 0 var(--sp-sec)!important}
 @media(max-width:600px){.ucs{grid-template-columns:1fr 1fr;gap:10px}.uc{padding:14px}.uc-e{width:56px;height:56px;font-size:32px;margin-bottom:10px}.uc b{font-size:14px}.uc p{font-size:12px}}
 .uc-i{width:120px;height:120px;border-radius:24px;overflow:hidden;background:#fff;display:block}.uc-i img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.uc-i:hover img{transform:scale(1.06)}.uc .uc-c{display:block;margin-top:10px;font-size:11px;font-weight:400;color:#86868b}@media(max-width:600px){.uc-i{width:96px;height:96px;border-radius:18px}}
 .r6{display:grid;grid-template-columns:1fr 1fr;gap:16px}.r6c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}.r6c small{display:block;font-size:12px;font-weight:700;color:var(--acc)}.r6c b{display:block;font-size:21px;margin:12px 0 16px}.r6c ul{list-style:none;margin:0;padding:0}.r6c li{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}.r6c time{flex:0 0 86px;color:#86868b;font-size:13px;padding-top:2px}.r6f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;counter-reset:r6}.r6f li{counter-increment:r6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;font-size:13px;line-height:1.55}.r6f li:before{content:counter(r6);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;margin-bottom:10px}.r6f b{display:block;font-size:14px;margin-bottom:4px}.r6f span{color:#6e6e73}#release .gh{margin:48px 0 16px}.r6n{margin-top:20px;font-size:14px;color:#6e6e73;line-height:1.7}@media(max-width:1000px){.r6f{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.r6{grid-template-columns:1fr}.r6c{padding:20px}.r6c b{font-size:18px}.r6c li{font-size:14px}.r6c time{flex-basis:64px}.r6f{grid-template-columns:1fr 1fr}}
+/* MENU DESIGN */
+.secb{display:none}
+.bar .chips .w{gap:0;padding-block:0}
+.bar .chips a{border:0;background:none;border-radius:0;min-height:44px;padding:0;margin-right:24px;font-size:14px;color:#6e6e73;box-shadow:none;font-weight:500}
+.bar .chips a:hover{color:#1d1d1f;border:0}
+.bar .chips a[aria-current=true]{background:none;color:#1d1d1f;font-weight:700;box-shadow:inset 0 -2px 0 #1d1d1f}
+@media(max-width:760px){
+ .bar .w.top{display:flex;align-items:center;justify-content:space-between;padding-block:10px;min-height:56px;box-sizing:border-box}
+ .secb{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#1d1d1f;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+ .secb[hidden]{display:none}
+ .secb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+ .bar.open .secb svg{transform:rotate(180deg)}
+ .bar .chips{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 12px 24px #0000001f}
+ .bar.open .chips:not([hidden]){display:block}
+ .bar .chips .w{flex-direction:column;overflow:visible;padding:4px 16px 8px}
+ .bar .chips a{margin:0;min-height:50px;font-size:16px;color:#1d1d1f;border-bottom:1px solid var(--line);justify-content:space-between}
+ .bar .chips a:last-child{border-bottom:0}
+ .bar .chips a[aria-current=true]{box-shadow:none;color:var(--acc)}
+ .bar .chips a[aria-current=true]:after{content:"✓";font-weight:700}
+}
 </style>
 </head>
 <body>
 <nav class="bar" aria-label="메뉴">
- <div class="w top"><a class="brand" href="#home">IU 아카이브<span>2008–2027</span></a><div class="tabs" id="tabs"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>연대기</a><a href="#music" data-v="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>음악</a><a href="#stage" data-v="stage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>콘서트</a><a href="#shop" data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>굿즈</a><a href="#fan" data-v="fan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>팬</a><a href="#play" data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>라운지</a></div></div>
+ <div class="w top"><a class="brand" href="#home">IU 아카이브<span>2008–2027</span></a><button type="button" class="secb" id="secb" aria-expanded="false" aria-controls="chipbar" aria-label="이 화면의 섹션 목록"><span id="secl">지금</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="tabs" id="tabs"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>연대기</a><a href="#music" data-v="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>음악</a><a href="#stage" data-v="stage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>콘서트</a><a href="#shop" data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>굿즈</a><a href="#fan" data-v="fan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>팬</a><a href="#play" data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>라운지</a></div></div>
  <div class="chips" id="chipbar"><div class="w scroll" id="chips"></div></div>
 </nav>
 <div class="view" data-v="home">
@@ -1694,6 +1714,12 @@ document.querySelectorAll('.era-sum,.sub,.vhx>p,.intro,.lead2').forEach(p=>{if(p
  for(const n of T){const parts=n.nodeValue.split(/(?<=[가-힣)'"’”][.!?])\s+(?=\S)/);if(parts.length<2)continue;const f=document.createDocumentFragment();
   parts.forEach((t,i)=>{if(i)f.appendChild(document.createElement('br'));f.appendChild(document.createTextNode(t))});n.replaceWith(f)}})}
 {document.querySelectorAll('.hint').forEach(h=>h.addEventListener('click',()=>{if(matchMedia('(max-width:600px)').matches)h.classList.toggle('open')}))}
+/* SECTION MENU (mobile) */
+{const bar=document.querySelector('.bar'),b=document.getElementById('secb');const set=o=>{bar.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',e=>{e.stopPropagation();set(!bar.classList.contains('open'))});
+document.getElementById('chips').addEventListener('click',()=>set(false));
+document.addEventListener('click',e=>{if(!bar.contains(e.target))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('hashchange',()=>set(false))}
 /* NEWS POPUP: 새 소식이 생기면 NEWS_ID 날짜와 NEWS 목록만 바꾸면 다시 떠요 */
 {const NEWS_ID='2026-12-25',NEWS=[['12월 22일',"첫 트랙 'White Blackberry' MV 티저 공개"],['12월 27일까지','유애나 9기 리스닝 세션 신청 (Berriz)'],['1월 4일 오후 6시',"정규 6집 'Unknown Person' 발매"]];
  const today=new Date().toLocaleDateString('sv');let hide='';try{hide=localStorage.getItem('iu-news-hide')||''}catch(e){}
@@ -1710,11 +1736,11 @@ const CH={home:[['now','지금'],['glance','한눈에'],['start','입덕 가이�
 const GRP={};for(const k in CH)for(const [m] of CH[k])[].concat(m).forEach(id=>GRP[id]=[].concat(m)[0]);
 const chips=document.getElementById('chips'),chipbar=document.getElementById('chipbar');
 let cur='',io,lock=0;
-const mark=id=>{id=GRP[id]||id;for(const a of chips.children){const on=a.dataset.s===id;a.setAttribute('aria-current',on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}};
+const mark=id=>{id=GRP[id]||id;for(const a of chips.children){const on=a.dataset.s===id;if(on)document.getElementById('secl').textContent=a.textContent;a.setAttribute('aria-current',on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}};
 const show=v=>{if(v===cur)return;cur=v;
  for(const d of document.querySelectorAll('.view'))d.hidden=d.dataset.v!==v;
  for(const a of document.querySelectorAll('#tabs a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- chips.innerHTML=(CH[v]?CH[v].map(([m,t])=>[[].concat(m)[0],t]):V[v].map(s=>[s,L[s]])).map(([s,t])=>`<a href="#${s}" data-s="${s}">${t}</a>`).join('');chipbar.hidden=V[v].length<2;
+ chips.innerHTML=(CH[v]?CH[v].map(([m,t])=>[[].concat(m)[0],t]):V[v].map(s=>[s,L[s]])).map(([s,t])=>`<a href="#${s}" data-s="${s}">${t}</a>`).join('');chipbar.hidden=V[v].length<2;document.getElementById('secb').hidden=V[v].length<2;
  io&&io.disconnect();io=new IntersectionObserver(es=>{if(Date.now()<lock)return;for(const e of es)if(e.isIntersecting)mark(e.target.id)},{rootMargin:'-130px 0px -65% 0px'});
  for(const s of V[v]){const el=document.getElementById(s);el&&io.observe(el)}};
 const go=h=>{let v=V[h]?h:Object.keys(V).find(k=>V[k].includes(h));if(!v){v='home';h='home'}
