@@ -961,7 +961,7 @@ section{padding:var(--sp-sec) 0 var(--sp-sec)!important}
   <div class="axis"><span>2008</span><span>2012</span><span>2016</span><span>2020</span><span>2024</span><span>2027</span></div>
 </div></div>
 <div class="w"><section id="now">
-  <div class="era-h"><h2>지금 아이유</h2><span>2026년 12월 29일 기준 소식</span></div>
+  <div class="era-h"><h2>지금 아이유</h2><span>2026년 12월 31일 기준 소식</span></div>
   <p class="era-sum">팬 갤러리와 기사로 확인한 최근 소식이에요. 정규 6집 'Unknown Person' 발매를 앞두고 공식 SNS를 비운 뒤 'Unknown Feed' 게시물과 티저를 하나씩 공개하고 있어요.</p>
   <div class="steps">
    <div class="panel"><h3>6집 'Unknown Person' 공개 순서</h3><ul class="dn">
@@ -975,8 +975,10 @@ section{padding:var(--sp-sec) 0 var(--sp-sec)!important}
     <li><time>12월 27일</time><div><a href="https://www.youtube.com/watch?v=IMcW5YPIENo">'White Blackberry' (Side B) MV 티저</a>. 로봇 슈트를 입은 아이유가 시골 마을에 나타나요. 한 곡에 뮤직비디오를 두 편(Side A·B) 만든 첫 시도예요</div></li>
     <li><time>12월 28일</time><div>타이틀곡 <a href="https://www.youtube.com/watch?v=SW5t0AGq0Lg">'Good girl recipe' MV 티저</a>. 똑같은 아이유들이 식탁에 둘러앉고, 깡통을 쓴 댄서들이 춤추고, '인공 성격 무첨가' 통조림 광고가 이어져요. 타이틀곡 빼고도 수록곡 5곡에 뮤직비디오 6편을 만들었어요</div></li>
     <li><time>12월 29일</time><div>유튜브 커뮤니티에 'Unknown Video Dump' 폴더를 올렸어요. 녹음실 비하인드 영상 13개가 들어 있어요</div></li>
+    <li><time>12월 30일</time><div>'Good girl recipe'가 KBS 가요심의에서 가사 표현 문제로 방송 부적격을 받았어요. 소속사는 가사 수정을 마쳤다고 밝혔어요</div></li>
     <li><time>12월 23~27일</time><div>유애나 9기 <a href="#release">Screening &amp; Listening session</a> 신청 (Berriz). 행사는 12월 30일~1월 3일 플랫폼엘</div></li>
     <li><time>1월 4일 6PM</time><div><b>정규 6집 발매</b></div></li>
+    <li><time>발매 후</time><div>KBS '뮤직뱅크', MBC '쇼! 음악중심', SBS '인기가요' 출연. 지상파 음악방송은 '라일락' 이후 약 6년 만이에요</div></li>
     <li><time>1월 7일</time><div>'White Blackberry' (Side A) 뮤직비디오 공개</div></li>
     <li><time>1월 13일</time><div>'B-movie' 뮤직비디오 공개</div></li>
     <li><time>1월 20일</time><div>'White Blackberry' (Side B) 뮤직비디오 공개</div></li>
@@ -1727,7 +1729,7 @@ document.getElementById('chips').addEventListener('click',()=>set(false));
 document.addEventListener('click',e=>{if(!bar.contains(e.target))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('hashchange',()=>set(false))}
 /* NEWS POPUP: 새 소식이 생기면 NEWS_ID 날짜와 NEWS 목록만 바꾸면 다시 떠요 */
-{const NEWS_ID='2026-12-29',NEWS=[['12월 29일',"녹음 비하인드 'Unknown Video Dump' 13편 공개"],['12월 28일',"타이틀곡 'Good girl recipe' MV 티저 공개"],['1월 4일 오후 6시',"정규 6집 'Unknown Person' 발매"]];
+{const NEWS_ID='2026-12-31',NEWS=[['발매 후','뮤직뱅크·음악중심·인기가요 출연, 6년 만의 지상파 음방'],['12월 29일',"녹음 비하인드 'Unknown Video Dump' 13편 공개"],['1월 4일 오후 6시',"정규 6집 'Unknown Person' 발매"]];
  const today=new Date().toLocaleDateString('sv');let hide='';try{hide=localStorage.getItem('iu-news-hide')||''}catch(e){}
  if(hide!==today){const d=document.createElement('aside');d.className='newsp';d.setAttribute('role','dialog');d.setAttribute('aria-label','새 소식');
   d.innerHTML=`<div class="np-h"><span class="np-dot"></span><b>새 소식</b><small>${NEWS_ID.slice(5).replace('-','월 ')}일 업데이트</small><button type="button" class="np-x" aria-label="닫기">×</button></div><ul>${NEWS.map(([t,n])=>`<li><time>${esc(t)}</time>${esc(n)}</li>`).join('')}</ul><a class="np-go" href="#release">6집 발매·리스닝 세션 보기 →</a><div class="np-f"><button type="button" class="np-today">오늘 하루 보지 않기</button><button type="button" class="np-close">닫기</button></div>`;
